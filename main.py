@@ -50,15 +50,18 @@ def check(text):
     return None
 
 
+def write_text_file(path, text):
+    with open(path, "w", encoding="utf-8", newline="") as handle:
+        handle.write(text)
+
+
 def main():
     problem = check(TEXT)
     if problem is not None:
         sys.stderr.write(problem + "\n")
         return 1
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(os.path.join(OUTPUT_DIR, ENTRY_FILENAME), "w",
-              encoding="utf-8", newline="") as handle:
-        handle.write(TEXT)
+    write_text_file(os.path.join(OUTPUT_DIR, ENTRY_FILENAME), TEXT)
     return 0
 
 
